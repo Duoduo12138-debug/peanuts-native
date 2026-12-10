@@ -375,6 +375,12 @@ public final class MainActivity extends Activity {
         perf.addView(ResScale.defaultRow(this).view);   // PEANUTS: Resolution scale's default for every game
         ctl.addView(new Ui.Setting(this, "📳", "Rumble", null).toggle(this, Prefs.rumble(this), (b, on) -> Prefs.rumbleDefault(this, on))
                 .value("On the controller, or the phone without one").view);
+        Ui.Setting mount = new Ui.Setting(this, "🧭", "Sensor orientation", null).chevron(this);   // the device's own IMU relative to its screen
+        mount.view.setOnClickListener(v -> new PadFocus.Builder(this).setTitle("Sensor orientation")
+                .setSingleChoiceItems(Prefs.MOUNT_NAMES, Prefs.motionMountIndex(this), (d, w) -> { Prefs.motionMount(this, Prefs.MOUNT_SPECS[w]); mount.value(Prefs.MOUNT_NAMES[w]); d.dismiss(); })
+                .setNegativeButton("Cancel", null).show());
+        mount.value(Prefs.MOUNT_NAMES[Math.max(0, Prefs.motionMountIndex(this))]);
+        ctl.addView(mount.view);
         perf.addView(new Ui.Setting(this, "🚀", "Use fast cores", null).toggle(this, Prefs.pinThreads(this), (b, on) -> Prefs.pinThreadsDefault(this, on))
                 .value("Keeps the busiest threads off the small cores").view);
         // PEANUTS: the Xbox button label swap row is removed (owner 2026-11-26; Prefs.dropXboxSwap)
